@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroSpect — Concept 2: Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --slate:#1B2A35; --slate-soft:#5B6B78; --slate-faint:#94A3AE;
+  --paper:#FAFAF8; --panel:#F0F3F4; --line:#D7DEE1;
+  --cyan:#1A7A8C; --cyan-deep:#115A68; --cyan-wash:#E4F1F3;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--slate);background:var(--paper);line-height:1.6}
+.serif{font-family:'Source Serif 4',serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+nav{border-bottom:1px solid var(--line);background:var(--paper)}
+.nav-row{height:84px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border:1.5px solid var(--slate);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.brand-mark img{width:20px;filter:invert(0.15) sepia(1) saturate(0) hue-rotate(0deg);opacity:0.85}
+.brand-name{font-family:'Source Serif 4',serif;font-weight:700;font-size:1.25rem;color:var(--slate);letter-spacing:-0.01em}
+.links{display:flex;align-items:center;gap:0}
+.links a{color:var(--slate-soft);text-decoration:none;font-size:0.85rem;padding:0 18px;border-left:1px solid var(--line)}
+.links a:first-child{border-left:none}
+.links a:hover{color:var(--slate)}
+.cta{color:var(--cyan-deep)!important;font-weight:600!important}
+@media(max-width:760px){.links a:not(.cta){display:none}}
+
+.hero{padding:90px 28px 0}
+.hero-top{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto 56px}
+@media(max-width:860px){.hero-top{grid-template-columns:1fr;gap:36px}}
+.cred-line{font-size:0.78rem;color:var(--cyan-deep);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.cred-line::before{content:'';width:30px;height:1.5px;background:var(--cyan)}
+h1{font-family:'Source Serif 4',serif;font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700;letter-spacing:-0.015em;line-height:1.18;color:var(--slate);margin-bottom:22px}
+.lede{font-size:1.08rem;color:var(--slate-soft);line-height:1.7;margin-bottom:34px;max-width:460px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:3px;font-weight:600;font-size:0.9rem;text-decoration:none;display:inline-block;transition:all .15s}
+.btn-primary{background:var(--cyan-deep);color:white}
+.btn-primary:hover{background:var(--slate)}
+.btn-outline{border:1.5px solid var(--slate);color:var(--slate)}
+.btn-outline:hover{background:var(--slate);color:white}
+
+.hero-map{position:relative;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.hero-map img{width:100%;display:block;filter:saturate(0.7)}
+.hero-map::after{content:'ORTHOMOSAIC · CONTOUR OVERLAY';position:absolute;bottom:0;left:0;right:0;background:rgba(27,42,53,0.88);color:white;font-size:0.68rem;letter-spacing:0.08em;padding:9px 14px;font-weight:500}
+
+.cred-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.cred-row{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto}
+@media(max-width:700px){.cred-row{grid-template-columns:repeat(2,1fr)}}
+.cred-cell{padding:26px 28px;border-right:1px solid var(--line)}
+.cred-cell:last-child{border-right:none}
+@media(max-width:700px){.cred-cell:nth-child(2n){border-right:none}.cred-cell{border-bottom:1px solid var(--line)}}
+.cred-k{font-size:0.68rem;color:var(--slate-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px}
+.cred-v{font-size:0.95rem;font-weight:700;color:var(--slate)}
+.cred-v small{display:block;font-weight:400;color:var(--slate-soft);font-size:0.76rem;margin-top:2px}
+
+section{padding:88px 28px}
+.sec-top{max-width:1100px;margin:0 auto 52px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sec-k{font-size:0.78rem;color:var(--cyan-deep);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+.sec-top h2{font-family:'Source Serif 4',serif;font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:700;color:var(--slate);letter-spacing:-0.01em}
+.sec-top p{color:var(--slate-soft);max-width:380px;font-size:0.95rem;line-height:1.65}
+
+.svc-list{max-width:1100px;margin:0 auto;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:60px 1fr auto;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.svc-row{grid-template-columns:40px 1fr;}.svc-row>.svc-deliv{grid-column:1/-1;margin-top:10px}}
+.svc-mark{font-family:'Source Serif 4',serif;font-size:1.3rem;color:var(--slate-faint);font-weight:600}
+.svc-row.lead .svc-mark{color:var(--cyan-deep)}
+.svc-body h3{font-size:1.05rem;font-weight:700;color:var(--slate);margin-bottom:6px}
+.svc-body p{font-size:0.88rem;color:var(--slate-soft);line-height:1.6;max-width:480px}
+.svc-deliv{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+@media(max-width:700px){.svc-deliv{align-items:flex-start}}
+.dtag{font-size:0.72rem;color:var(--slate-soft);background:var(--panel);padding:3px 10px;border-radius:3px;white-space:nowrap}
+
+.bvlos-band{background:var(--slate);color:white}
+.bvlos-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:800px){.bvlos-inner{grid-template-columns:1fr;gap:32px}}
+.bvlos-k{font-size:0.78rem;color:#7FD4E0;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:18px}
+.bvlos-band h2{font-family:'Source Serif 4',serif;font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:700;line-height:1.3;margin-bottom:20px;letter-spacing:-0.01em}
+.bvlos-band h2 em{color:#7FD4E0;font-style:normal}
+.bvlos-band>.bvlos-inner>div:first-child>p{color:rgba(255,255,255,0.62);line-height:1.7;margin-bottom:28px;font-size:0.95rem}
+.bvlos-table{border-top:1px solid rgba(255,255,255,0.15)}
+.btrow{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.88rem}
+.btrow .k{color:rgba(255,255,255,0.45)}
+.btrow .v{font-weight:600}
+.btrow .v.cyan{color:#7FD4E0}
+
+.case-section{background:var(--panel)}
+.case-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:800px){.case-inner{grid-template-columns:1fr;gap:32px}}
+.case-img{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.case-img img{width:100%;display:block}
+.case-k{font-size:0.78rem;color:var(--cyan-deep);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px}
+.case-inner h3{font-family:'Source Serif 4',serif;font-size:1.4rem;font-weight:700;color:var(--slate);margin-bottom:14px}
+.case-inner>div:last-child>p{color:var(--slate-soft);line-height:1.7;margin-bottom:24px}
+.case-figs{display:flex;gap:36px}
+.fig-v{font-family:'Source Serif 4',serif;font-size:1.7rem;font-weight:700;color:var(--slate)}
+.fig-k{font-size:0.76rem;color:var(--slate-faint);margin-top:2px}
+
+.coverage-inner{max-width:1100px;margin:0 auto}
+.cov-line{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px}
+.cov-tag{padding:14px 22px;border-right:1px solid var(--line);font-size:0.9rem;color:var(--slate-soft)}
+.cov-tag.primary{color:var(--cyan-deep);font-weight:700;background:var(--cyan-wash)}
+@media(max-width:600px){.cov-tag{border-right:none;border-bottom:1px solid var(--line);width:100%}}
+
+.contact-section{padding:88px 28px}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:800px){.contact-inner{grid-template-columns:1fr;gap:32px}}
+.contact-inner h2{font-family:'Source Serif 4',serif;font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:700;color:var(--slate);margin-bottom:16px}
+.contact-inner>div:first-child>p{color:var(--slate-soft);line-height:1.7;margin-bottom:30px}
+.clink{display:flex;align-items:center;gap:14px;color:var(--slate);text-decoration:none;font-weight:600;padding:16px 0;border-bottom:1px solid var(--line)}
+.clink:hover{color:var(--cyan-deep)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:0.76rem;color:var(--slate-soft);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:2px;font-family:inherit;font-size:0.9rem;background:white}
+.field textarea{resize:vertical;min-height:80px}
+.submit{width:100%;background:var(--cyan-deep);color:white;border:none;padding:14px;border-radius:2px;font-weight:700;font-size:0.9rem;cursor:pointer}
+.submit:hover{background:var(--slate)}
+
+footer{border-top:1px solid var(--line);padding:30px 28px}
+.foot-row{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:0.82rem;color:var(--slate-faint)}
+.foot-row a{color:var(--slate-faint);text-decoration:none;margin-left:18px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-row">
+  <a href="#" class="brand"><div class="brand-mark"><img src="aerospect-logo-mark-v2.png" alt=""></div><span class="brand-name">AeroSpect</span></a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#bvlos">BVLOS</a>
+    <a href="#coverage">Coverage</a>
+    <a href="#contact" class="cta">Request a quote</a>
+  </div>
+</div></nav>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="cred-line">Commercial UAS · Northern California</div>
+      <h1>Survey-grade aerial data for construction and industry.</h1>
+      <p class="lede">Progress monitoring, thermal inspection, and RTK mapping for general contractors, engineers, and developers across the North Bay.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Request a quote</a>
+        <a href="#services" class="btn btn-outline">See deliverables</a>
+      </div>
+    </div>
+    <div class="hero-map">
+      <img src="images/mapping-topography-example.jpg" alt="Topographic contour orthomosaic">
+    </div>
+  </div>
+</div>
+
+<div class="cred-strip"><div class="cred-row">
+  <div class="cred-cell"><div class="cred-k">Authorization</div><div class="cred-v">BVLOS Waiver<small>107W-2026-00020 · thru 2030</small></div></div>
+  <div class="cred-cell"><div class="cred-k">Certification</div><div class="cred-v">FAA Part 107<small>Commercial UAS</small></div></div>
+  <div class="cred-cell"><div class="cred-k">Insurance</div><div class="cred-v">$1M Liability<small>Commercially insured</small></div></div>
+  <div class="cred-cell"><div class="cred-k">Based</div><div class="cred-v">Napa, CA<small>10+ years UAS experience</small></div></div>
+</div></div>
+
+<section id="services">
+  <div class="sec-top">
+    <div><div class="sec-k">Services</div><h2 class="serif">What we deliver</h2></div>
+    <p>Five kinds of work, one standard: data a project manager can use the same week.</p>
+  </div>
+  <div class="svc-list">
+    <div class="svc-row lead">
+      <div class="svc-mark">01</div>
+      <div class="svc-body"><h3>Construction Progress Monitoring</h3><p>Scheduled flights that document your project from grading to roofline, with dated, georeferenced records your team can act on.</p></div>
+      <div class="svc-deliv"><span class="dtag">Orthomosaic GeoTIFF</span><span class="dtag">DSM</span><span class="dtag">Point Cloud LAS</span></div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-mark">02</div>
+      <div class="svc-body"><h3>Aerial &amp; Thermal Inspections</h3><p>Identify moisture intrusion, heat loss, and structural anomalies without scaffolding or lift equipment.</p></div>
+      <div class="svc-deliv"><span class="dtag">Radiometric Thermal</span><span class="dtag">Anomaly Report</span></div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-mark">03</div>
+      <div class="svc-body"><h3>Solar &amp; Renewables</h3><p>Module-level thermal scans that catch hotspots and panel degradation across entire PV arrays.</p></div>
+      <div class="svc-deliv"><span class="dtag">IEC 62446-3</span><span class="dtag">Defect Catalog</span></div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-mark">04</div>
+      <div class="svc-body"><h3>Mapping &amp; Photogrammetry</h3><p>RTK-accurate terrain models for site planning, grading, and GIS-ready volume calculations.</p></div>
+      <div class="svc-deliv"><span class="dtag">RTK GeoTIFF</span><span class="dtag">DSM/DTM</span><span class="dtag">Contours</span></div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-mark">05</div>
+      <div class="svc-body"><h3>Agriculture &amp; Viticulture</h3><p>Crop health mapping for North Bay vineyards and Central Valley farms.</p></div>
+      <div class="svc-deliv"><span class="dtag">NDVI</span><span class="dtag">Vigor Report</span></div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-mark">06</div>
+      <div class="svc-body"><h3>BVLOS &amp; Drone-in-a-Box</h3><p>Autonomous, scheduled monitoring under our FAA waiver, minimal crew required on-site.</p></div>
+      <div class="svc-deliv"><span class="dtag">Recurring Capture</span><span class="dtag">Program SOPs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bvlos-band" id="bvlos"><div class="bvlos-inner">
+  <div>
+    <div class="bvlos-k">Beyond visual line of sight</div>
+    <h2 class="serif">Cleared to fly past <em>the horizon.</em></h2>
+    <p>No other Northern California operator shows a BVLOS waiver. Ours is non-geographic, meaning it covers any site — so drone-in-a-box systems can watch a jobsite or solar field on a schedule, without a pilot present for every flight.</p>
+    <a href="#contact" class="btn btn-primary">Discuss a monitoring program</a>
+  </div>
+  <div class="bvlos-table">
+    <div class="btrow"><span class="k">Waiver number</span><span class="v">107W-2026-00020</span></div>
+    <div class="btrow"><span class="k">Effective</span><span class="v">Mar 2, 2026 – Mar 31, 2030</span></div>
+    <div class="btrow"><span class="k">Coverage type</span><span class="v">Non-geographic</span></div>
+    <div class="btrow"><span class="k">NorCal competitors with BVLOS</span><span class="v cyan">0</span></div>
+  </div>
+</div></section>
+
+<section class="case-section"><div class="case-inner">
+  <div class="case-img"><img src="images/1_Thermal.png" alt="Thermal inspection imagery"></div>
+  <div>
+    <div class="case-k">Featured inspection · May 9, 2025</div>
+    <h3 class="serif">Medical campus solar array, Tuolumne County</h3>
+    <p>Drone thermal orthophoto inspection of two commercial PV arrays. Hotspots concentrated along the western row, consistent with a string/combiner fault — flagged in the defect catalog delivered within 48 hours.</p>
+    <div class="case-figs">
+      <div><div class="fig-v serif">83</div><div class="fig-k">Defect clusters</div></div>
+      <div><div class="fig-v serif">64.4°C</div><div class="fig-k">Max panel temp</div></div>
+      <div><div class="fig-v serif">+21.5°C</div><div class="fig-k">ΔT from mean</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="coverage">
+  <div class="coverage-inner">
+    <div class="sec-top" style="margin-bottom:0">
+      <div><div class="sec-k">Service Area</div><h2 class="serif">Northern California</h2></div>
+      <p>Based in Napa. Fast mobilization across the North Bay, Bay Area, Sacramento, and Central Valley.</p>
+    </div>
+    <div class="cov-line">
+      <div class="cov-tag primary">Napa</div>
+      <div class="cov-tag">Sonoma</div>
+      <div class="cov-tag">Marin</div>
+      <div class="cov-tag">Solano</div>
+      <div class="cov-tag">Mendocino</div>
+      <div class="cov-tag">Bay Area</div>
+      <div class="cov-tag">Sacramento</div>
+      <div class="cov-tag">Central Valley · Lodi</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section"><div class="contact-inner">
+  <div>
+    <h2 class="serif">Send us the site. We return the data.</h2>
+    <p>Tell us about your site and we'll have a scope and quote back within one business day.</p>
+    <a href="tel:+17078196961" class="clink">T &nbsp;707.819.6961</a>
+    <a href="mailto:hello@aerospectinc.com" class="clink">E &nbsp;hello@aerospectinc.com</a>
+  </div>
+  <div>
+    <div class="field"><label>Name</label><input type="text" placeholder="Your name"></div>
+    <div class="field"><label>Company</label><input type="text" placeholder="Company or project"></div>
+    <div class="field"><label>Service</label><select><option>Construction Progress Monitoring</option><option>Thermal Inspection</option><option>Solar</option><option>Mapping</option><option>Agriculture</option><option>BVLOS Program</option></select></div>
+    <div class="field"><label>Details</label><textarea placeholder="Site location, timeline..."></textarea></div>
+    <button class="submit">Send message</button>
+  </div>
+</div></section>
+
+<footer><div class="foot-row">
+  <span>© 2026 AeroSpect Inc. · Napa, CA · FAA Part 107</span>
+  <div><a href="#">BVLOS</a><a href="#">Contact</a></div>
+</div></footer>
+
+</body>
+</html>
